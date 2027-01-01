@@ -24,6 +24,7 @@ jobs:
       - name: Compilar APK
         run: |
           chmod +x gradlew
+          echo "android { defaultConfig { ndk { abiFilters 'armeabi-v7a' } } }" >> app/build.gradle
           ./gradlew assembleDebug
 
       - name: Enviar APK
